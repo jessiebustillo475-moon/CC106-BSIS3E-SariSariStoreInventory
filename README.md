@@ -1,92 +1,105 @@
 ﻿# Sari-Sari Store Inventory System
 
-A web-based inventory and sales management system developed for CC106 by Group 4.
+A web-based inventory and sales management system developed by Group 4 for the CC106 course using Laravel 13.
 
-The system helps a sari-sari store manage products, categories, inventory movements, and customer orders.
+The system is designed to help sari-sari store vendors manage products, categories, stock movements, and customer orders. It also provides consumers with a way to browse available products, place orders, and monitor their order status.
+
+## Project Features
+
+### Vendor Features
+- Manage products and product categories.
+- Monitor product quantities and inventory.
+- Record stock-in and stock-out transactions.
+- View inventory information and low-stock alerts.
+- View and manage customer orders.
+- Confirm, fulfill, or cancel customer orders.
+- View sales and order information.
+
+### Consumer Features
+- Browse available products.
+- Place product orders.
+- View personal order history.
+- View order details and order status.
+
+## User Roles
+
+The system has two user roles:
+
+**1. Vendor** – Responsible for managing products, categories, inventory movements, and customer orders.
+
+**2. Consumer** – Can browse available products, place orders, and view personal order information.
 
 ## Technologies Used
 
 - Laravel 13
 - PHP 8.3 or higher
 - MySQL
-- HTML, CSS, JavaScript
+- HTML, CSS, and JavaScript
 - Tailwind CSS
 - Vite
 - Node.js and npm
 - Composer
 
-## User Roles
+## Database Structure
 
-### 1. Vendor
-- Manage products.
-- Manage product categories.
-- Record stock-in and stock-out movements.
-- View inventory and low-stock information.
-- View customer orders.
-- Confirm, fulfill, or cancel orders.
-- View sales and order information.
+The system uses the following main database tables:
 
-### 2. Consumer
-- Browse available products.
-- Place orders.
-- View personal order history.
-- View order details and status.
-
-## Main Database Tables
-
-1. users - Stores user account information and roles.
-2. categories - Stores product categories.
-3. products - Stores product information and available quantities.
-4. orders - Stores customer orders and their statuses.
-5. order_items - Stores the products and quantities included in each order.
-6. stock_movements - Records stock-in and stock-out transactions.
+1. **users** – Stores user account information and roles.
+2. **categories** – Stores product categories.
+3. **products** – Stores product information, prices, and available quantities.
+4. **orders** – Stores customer orders and their statuses.
+5. **order_items** – Stores the products and quantities included in each order.
+6. **stock_movements** – Records stock-in and stock-out transactions.
 
 ## Order Workflow
 
-1. Consumer places an order.
+The system follows this order process:
+
+1. A consumer places an order.
 2. The order receives a Placed status.
-3. Vendor confirms the order.
-4. Vendor fulfills or cancels the order.
-5. Inventory is deducted when an order is placed.
-6. Inventory is restored if an order is cancelled.
+3. The system deducts the ordered quantities from available inventory.
+4. The vendor confirms the order.
+5. The vendor fulfills or cancels the order.
+6. If the order is cancelled, the deducted stock is restored and recorded as a stock-in movement.
 
 ## System Requirements
 
-- Windows computer
+- Windows or another supported operating system
 - PHP 8.3 or higher
 - Composer
 - MySQL
 - Node.js and npm
 - Visual Studio Code (recommended)
 - XAMPP or another MySQL server
+- Laravel Herd (recommended for the development environment used by this project)
 
-## Installation Guide
+## Installation and Setup
 
-### 1. Install the required software
+### 1. Clone the Repository
 
-Install PHP, Composer, MySQL, Node.js, and npm.
+Open PowerShell and navigate to your preferred development directory.
 
-For the development environment used by this project, PHP 8.4 through Laravel Herd is recommended.
+Clone the project:
 
-### 2. Extract the project
+```powershell
+git clone https://github.com/jessiebustillo475-moon/sari-sari-inventory.git
+```
 
-Extract the project ZIP file into your local development folder.
+Navigate into the project folder:
 
-Example:
+```powershell
+cd sari-sari-inventory
+```
 
-`C:\xampp\htdocs\sari-sari-inventory`
-
-### 3. Install PHP dependencies
-
-Open PowerShell in the project directory and run:
+### 2. Install PHP Dependencies
 
 ```powershell
 composer install
 ```
 
-### 4. Configure the environment
+### 3. Configure the Environment
 
-Create the environment file:
+Create your local environment file:
 
 ```powershell
 Copy-Item .env.example .env
@@ -98,17 +111,19 @@ Generate the application key:
 & "$env:USERPROFILE\.config\herd\bin\php.bat" artisan key:generate
 ```
 
-### 5. Create the MySQL database
+### 4. Create the MySQL Database
 
-Start MySQL using XAMPP.
+Start MySQL using XAMPP or your preferred MySQL server.
 
 Create a database named:
 
-`sari_sari_inventory`
+```text
+sari_sari_inventory
+```
 
-### 6. Configure the database connection
+### 5. Configure the Database Connection
 
-Open the `.env` file and configure these values:
+Open the `.env` file and update the database settings:
 
 ```env
 DB_CONNECTION=mysql
@@ -119,15 +134,15 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-If your MySQL account has a password, enter it in DB_PASSWORD.
+If your MySQL account uses a password, enter it in `DB_PASSWORD`.
 
-### 7. Run database migrations
+### 6. Run Database Migrations
 
 ```powershell
 & "$env:USERPROFILE\.config\herd\bin\php.bat" artisan migrate
 ```
 
-### 8. Install frontend dependencies
+### 7. Install Frontend Dependencies
 
 ```powershell
 npm install
@@ -139,23 +154,25 @@ Build the frontend assets:
 npm run build
 ```
 
-### 9. Start the Laravel development server
+### 8. Start the Development Server
 
 ```powershell
 & "$env:USERPROFILE\.config\herd\bin\php.bat" artisan serve
 ```
 
-Open the application in your browser:
+Open your browser and visit:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
 ## Creating User Accounts
 
-Register an account through the registration page.
+Users can register through the system's registration page.
 
-Newly registered accounts use the Consumer role by default.
+Newly registered accounts are assigned the Consumer role by default.
 
-To assign Vendor access to an account, use Laravel Tinker:
+To assign Vendor access to an existing account, open Laravel Tinker:
 
 ```powershell
 & "$env:USERPROFILE\.config\herd\bin\php.bat" artisan tinker
@@ -167,33 +184,34 @@ Then execute:
 App\Models\User::where('email', 'your-email@example.com')->update(['role' => 'vendor']);
 ```
 
-Replace the example email with the registered account's email address.
+Replace the example email with the email address of the account you want to assign as a Vendor.
 
 ## Running Automated Tests
 
-Run the automated test suite:
+To run the automated test suite, execute:
 
 ```powershell
 & "$env:USERPROFILE\.config\herd\bin\php.bat" artisan test
 ```
 
+## Project Screenshots
+
+Screenshots of the system's main interfaces may be added here to demonstrate the implemented features.
+
 ## Project Backup
 
-The project backup contains:
+A separate project backup was prepared for safekeeping. It includes:
 
-- sari-sari-inventory-project.zip - Project source code.
-- sari_sari_inventory.sql - MySQL database backup.
+- `sari-sari-inventory-project.zip` – Project source code backup.
+- `sari_sari_inventory.sql` – MySQL database backup.
 
-Keep both files in a safe location.
+These backup files are stored separately from the GitHub repository.
 
 ## Project Information
 
-Course: CC106
-
-Group: Group 4
-
-Project: Sari-Sari Store Inventory System
-
-Framework: Laravel 13
-
-Database: MySQL
+- **Course:** CC106
+- **Group:** Group 4
+- **Project Title:** Sari-Sari Store Inventory System
+- **Framework:** Laravel 13
+- **Database:** MySQL
+- **Repository:** https://github.com/jessiebustillo475-moon/sari-sari-inventory
