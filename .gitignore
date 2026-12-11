@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local development and backup files
+AGENTS.md
+CLAUDE.md
+*.backup
+*backup*.blade.php
+toArray())
