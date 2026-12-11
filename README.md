@@ -228,8 +228,16 @@ A separate project backup was prepared for safekeeping. It includes:
 
 These backup files are stored separately from the GitHub repository.
 
+## Group Members
+
+1. Jessie SJ. Bustillo
+2. Silverio Zafe Jr.
+3. Richard Obre
+4. Rena Tejerero
+
 ## Project Information
 
+- **Program/Year/Block:** BSIS-3E
 - **Course:** CC106
 - **Group:** Group 4
 - **Project Title:** Sari-Sari Store Inventory System
