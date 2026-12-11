@@ -82,7 +82,7 @@ Open PowerShell and navigate to your preferred development directory.
 Clone the project:
 
 ```powershell
-git clone https://github.com/jessiebustillo475-moon/sari-sari-inventory.git
+git clone https://github.com/jessiebustillo475-moon/CC106-BSIS3E-SariSariStoreInventory.git
 ```
 
 Navigate into the project folder:
@@ -196,8 +196,29 @@ To run the automated test suite, execute:
 
 ## Project Screenshots
 
-Screenshots of the system's main interfaces may be added here to demonstrate the implemented features.
+### Login and Dashboards
+![Login Page](screenshots/screenshot-01.png)
+![Consumer Dashboard](screenshots/screenshot-02.png)
+![Vendor Dashboard](screenshots/screenshot-06.png)
 
+### Products and Categories
+![Product List](screenshots/screenshot-03.png)
+![Category Management](screenshots/screenshot-07.png)
+
+### Orders
+![Place Order](screenshots/screenshot-04.png)
+![My Orders](screenshots/screenshot-05.png)
+
+### Additional System Screenshots
+
+![Screenshot 08](screenshots/screenshot-08.png)
+![Screenshot 09](screenshots/screenshot-09.png)
+![Screenshot 10](screenshots/screenshot-10.png)
+![Screenshot 11](screenshots/screenshot-11.png)
+![Screenshot 12](screenshots/screenshot-12.png)
+![Screenshot 13](screenshots/screenshot-13.png)
+![Screenshot 14](screenshots/screenshot-14.png)
+![Screenshot 15](screenshots/screenshot-15.png)
 ## Project Backup
 
 A separate project backup was prepared for safekeeping. It includes:
@@ -214,4 +235,4 @@ These backup files are stored separately from the GitHub repository.
 - **Project Title:** Sari-Sari Store Inventory System
 - **Framework:** Laravel 13
 - **Database:** MySQL
-- **Repository:** https://github.com/jessiebustillo475-moon/sari-sari-inventory
+- **Repository:** https://github.com/jessiebustillo475-moon/CC106-BSIS3E-SariSariStoreInventory
